@@ -1,0 +1,7 @@
+src/
+test/
+coverage/
+.github/
+*.config.ts
+tsconfig*.json
+eslint.config.js
