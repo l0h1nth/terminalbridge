@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+.terminalbridge.json
+.terminalbridge-state/
+*.tgz
+*.log
+.DS_Store

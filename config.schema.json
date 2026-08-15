@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lohinth/terminalbridge/main/config.schema.json",
+  "title": "TerminalBridge configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "roots": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "approvalMode": { "enum": ["smart", "always", "off"] },
+    "allowedPrograms": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "deniedPrograms": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 300000 },
+    "maxOutputBytes": { "type": "integer", "minimum": 1024, "maximum": 5000000 },
+    "maxFileBytes": { "type": "integer", "minimum": 1024, "maximum": 10000000 },
+    "audit": { "type": "boolean" },
+    "allowDangerous": { "type": "boolean" }
+  }
+}

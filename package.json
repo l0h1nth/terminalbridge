@@ -1,0 +1,73 @@
+{
+  "name": "terminalbridge",
+  "version": "1.0.0",
+  "description": "A local-first terminal plugin for ChatGPT, Codex, and other MCP clients",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "terminalbridge": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "docs",
+    "config.schema.json",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts serve --transport stdio",
+    "check": "tsc --noEmit && eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate": "npm run check && npm test && npm run build && npm pack --dry-run",
+    "prepare": "npm run build",
+    "prepack": "npm run build && npm test"
+  },
+  "keywords": [
+    "chatgpt",
+    "codex",
+    "mcp",
+    "model-context-protocol",
+    "terminal",
+    "cli",
+    "automation"
+  ],
+  "author": "Lohinth and Terminal Plugin contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lohinth/terminalbridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lohinth/terminalbridge/issues"
+  },
+  "homepage": "https://github.com/Lohinth/terminalbridge#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "commander": "^15.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "vitest": "^4.0.15"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "./config.schema.json",
+  "roots": ["."],
+  "approvalMode": "smart",
+  "allowedPrograms": [],
+  "deniedPrograms": [],
+  "timeoutMs": 30000,
+  "maxOutputBytes": 200000,
+  "maxFileBytes": 1000000,
+  "audit": true,
+  "allowDangerous": false
+}
